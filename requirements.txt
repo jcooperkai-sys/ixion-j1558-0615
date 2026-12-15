@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+pyarrow
+astropy
+matplotlib
+pillow
+lz4
+requests
+sparclclient
+fsps

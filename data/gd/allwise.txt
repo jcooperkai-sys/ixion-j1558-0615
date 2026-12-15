@@ -1,0 +1,2 @@
+ra,dec,w1mpro,w1sigmpro,w2mpro,w2sigmpro,w3mpro,w3snr,w4mpro,w4snr,w3flux,w3sigflux,w4flux,w4sigflux
+239.5747022,6.2506083,17.477,0.165,16.147,0.173,12.515,0.3,8.545,1.5,1.7667e+01,6.9311e+01,2.5799e+01,1.7367e+01

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Ixion J1558+0615: A Quasar at z = 2.57 Centered on a Giant Disk with Two-armed Structure in Roman Commissioning Images"
+type: software
+authors:
+  - family-names: Eckert
+    given-names: Jeffery
+    orcid: "https://orcid.org/0009-0001-5157-6718"
+    affiliation: "Independent Researcher"
+    email: hello@jcooperkai.com
+doi: 10.5281/zenodo.25219910
+repository-code: "https://github.com/jcooperkai-sys/ixion-j1558-0615"
+license: MIT
+date-released: "2026-12-14"
+keywords:
+  - quasars
+  - AGN host galaxies
+  - galaxy disks
+  - Roman Space Telescope
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Eckert
+      given-names: Jeffery
+      orcid: "https://orcid.org/0009-0001-5157-6718"
+  title: "Ixion J1558+0615: A Quasar at z = 2.57 Centered on a Giant Disk with Two-armed Structure in Roman Commissioning Images"
+  journal: "Zenodo preprint"
+  year: 2026
+  doi: 10.5281/zenodo.25219910

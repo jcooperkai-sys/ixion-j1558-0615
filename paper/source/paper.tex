@@ -1,0 +1,514 @@
+\documentclass[twocolumn]{aastex701}
+\newcommand{\src}{J1558+0615}
+\newcommand{\msun}{M_\odot}
+\newcommand{\zq}{z_{\rm q}}
+\newcommand{\zab}{z_{\rm abs}}
+\newcommand{\ujy}{$\mu$Jy}
+\newcommand{\kms}{km~s$^{-1}$}
+\newcommand{\rh}{r_{50}}
+\newcommand{\lya}{Ly$\alpha$}
+\newcommand{\ha}{H$\alpha$}
+\newcommand{\mg}{\ion{Mg}{2}}
+\newcommand{\fe}{\ion{Fe}{2}}
+\newcommand{\civ}{\ion{C}{4}}
+\newcommand{\ciii}{\ion{C}{3}]}
+\newcommand{\siii}{\ion{Si}{2}}
+\begin{document}
+\title{Ixion J1558+0615: A Quasar at $z=2.57$ Centered on a Giant Disk with Two-armed Structure in Roman Commissioning Images}
+
+\author[0009-0001-5157-6718]{Jeffery Eckert}
+\affiliation{Independent Researcher; contact: hello@jcooperkai.com}
+\email{hello@jcooperkai.com}
+
+\begin{abstract}
+I present J155817.94+061502.2 (\src), which I call the Ixion Galaxy. It is an unobscured quasar at $\zq=2.5665$ that lies at the center of a large, red, disk-like galaxy in six-band commissioning images from the Nancy Grace Roman Space Telescope. After subtraction of the quasar, extended light is detected in every band from 0.62 to 1.84~$\mu$m. It contains half of its F158 light within $1\farcs04$ (8.5~kpc at $\zq$), follows an exponential profile with a scale length of 4.7~kpc, and can be traced to 18~kpc. The galaxy is inclined by about $35^\circ$, is lopsided, and shows a two-armed pattern whose phase winds by about $75^\circ$ between 4.5 and 14~kpc in both F158 and F184. Synthetic quasars with disks planted in the same image show that compact hosts are not mistaken for large ones and that the measured size is, if anything, too small. At $\zq$ the stellar mass is $\log(M_\star/\msun)=11.33\pm0.12$ and the half-light radius is about twice the mean for star-forming galaxies of that mass. The black hole mass from \civ\ is $\log(M_{\rm BH}/\msun)\approx9.0$ with a systematic uncertainty of 0.4~dex, and the Eddington ratio was about 0.07 in 2021--2022. The quasar brightened by 1.2--1.5~mag between 2003 and 2008 and had faded by about 1~mag by 2026 September. I find no excess of galaxies around it at $2.2\leq z_{\rm phot}\leq2.9$. An absorber with $\log N_{\rm HI}=20.1^{+0.3}_{-0.4}$ at $\zab=2.2739$ lies in front of the quasar. The disk has no spectrum, so its redshift is not established. Its colors exclude $z<1.8$ but do not distinguish between $\zq$ and $\zab$. Its alignment with the quasar, the unreddened quasar spectrum, and the low column density of the absorber favor the quasar host. A $K$-band spectrum would settle the question, because \ha\ falls at 2.341~$\mu$m for $\zq$ and 2.149~$\mu$m for $\zab$.
+\end{abstract}
+\keywords{\uat{Quasars}{1319} --- \uat{AGN host galaxies}{2017} --- \uat{Galaxy disks}{589} --- \uat{Spiral galaxies}{1560} --- \uat{High-redshift galaxies}{734} --- \uat{Quasar absorption line spectroscopy}{1317}}
+
+\section{Introduction}\label{sec:intro}
+Disk galaxies grow by accreting gas that carries angular momentum from their surroundings. In the simplest models the size of a disk is set by the size and spin of its dark matter halo \citep{MoMaoWhite}. Because halos of a given mass are smaller at earlier times, disks should be smaller too, and observations confirm this on average: at fixed stellar mass, star-forming galaxies at $z\sim2.5$ have about half the half-light radius of galaxies today \citep{vdW2014,Ward2024}.
+
+Some early disks depart from this trend. The ``Big Wheel'' at $z=3.245$ has a half-light radius of 9.6~kpc and rotates at about 300~\kms\ \citep{Wang2025}. ADF22.A1 at $z=3.09$ is a barred spiral with a half-light radius of 7.0~kpc \citep{Umehata2025}. Organized spiral structure has been reported at $z=2.18$ \citep{Law2012}, 2.47 \citep{Huang2023}, 3.06 \citep{Wu2023}, and as early as $z\approx4$--5 from photometric redshifts \citep{Jain2025,Xiao2025}. \citet{Kuhn2024} find that about 8\% of galaxies at $z\sim2.75$ are visibly spiral in JWST images and argue that the true fraction is higher. Several of the largest systems are in overdense regions and have close companions, and \citet{Cheng2026} propose that both are part of how they form.
+
+It is not known how such disks relate to rapidly growing black holes. A luminous quasar is often attributed to a disturbance that drives gas to the center. The host is also hard to see, because the nucleus outshines it. With JWST, \citet{Ding2022} resolved the hosts of five quasars at $z=1.6$--3.5. The hosts are disk-like, show no sign of mergers, and are in general more compact than star-forming galaxies of similar mass. \citet{Chen2026} measured half-light radii of 1.4--2.9~kpc for the hosts of extremely red and obscured quasars at similar redshifts. \citet{Ito2025} describe a quiescent host at $z=2.09$ with a disk of about 3~kpc and armlike features. The closest published analog to the object in this paper is GWS-CC50, reported in 2026 November \citep{Cheng2026}. It is a barred grand-design spiral at $z=2.9088$ with a half-light radius of 5.2~kpc, a broad-line active galactic nucleus (AGN), and measured rotation.
+
+The Wide Field Instrument of Roman has a point-source sharpness similar to that of the Hubble Space Telescope over a field about 100 times larger, which makes it well suited to a search for unusual quasar hosts. This paper reports one found in public commissioning images, \src, which I call the Ixion Galaxy after the figure of Greek myth bound to a burning wheel that turns forever. The name refers to the bright nucleus at the center of a large disk. Section~\ref{sec:data} describes the data, and Section~\ref{sec:analysis} the subtraction of the quasar and its tests. Sections~\ref{sec:disk}--\ref{sec:env} give the properties of the disk, the quasar, the gas in front of it, and the environment. Section~\ref{sec:whose} weighs the two possible redshifts of the disk. Section~\ref{sec:disc} places the object in context, and Section~\ref{sec:obs} gives predictions for follow-up.
+
+I use the cosmology of \citet{Planck2020}, AB magnitudes, and a \citet{Chabrier2003} initial mass function. At $\zq$ the universe was 2.54~Gyr old and $1''$ spans 8.22~kpc. At $\zab$ the values are 2.88~Gyr and 8.42~kpc. ``Disk'' refers to the extended light and describes its shape and profile. Rotation has not been measured.
+
+\section{Data}\label{sec:data}
+\subsection{Selection}
+The object was found in a visual search of public Roman images for unusual AGN hosts. The search covered about 4,200 known or candidate AGN selected from quasar catalogs and WISE colors, in addition to radio and X-ray sources. The stage that found \src\ started from 2,219 quasars in Data Release 1 (DR1) of the Dark Energy Spectroscopic Instrument \citep[DESI;][]{DESIDR1} that fall on Roman images, of which 315 had not been viewed in earlier stages. Selection was by eye, so the completeness is unknown and no space density is derived here.
+
+The position is R.A.~$=239.574758^\circ$, decl.~$=+6.250624^\circ$ (ICRS). Earlier surveys list the object as an unresolved source: WISEA J155817.92+061502.1 in NED, with no type or redshift, and rows in SDSS, Pan-STARRS, Legacy Surveys, and WISE catalogs. I found no entry in SIMBAD or Milliquas and no earlier report of the extended galaxy as of 2026 December 14.
+
+\subsection{Roman imaging and its flux scale}\label{sec:scale}
+Program 1020 observed the field on 2026 September 15 in F062, F087, F106, F129, F158, and F184, with 1227~s per band, all within two hours. I used the public mosaics with $0\farcs055$ pixels, made with calibration software version 1.2.0. Two Gaia stars confirm the orientation and place the astrometry within $0\farcs1$.
+
+Commissioning data do not represent Roman's performance in science operations \citep{rdox}, so I checked the flux scale with stars in the same $4\farcm6$ mosaic. Expected Roman fluxes were interpolated between Legacy Survey $g$, $r$, $i$, and $z$ fluxes \citep{Dey2019} and $J$, $H$, and $K$ fluxes. The near-infrared values were predicted from $r-z$ with a relation fitted to 2MASS stars \citep{Skrutskie2006} in the surrounding $0\fdg67$. Roman fluxes were summed within $1''$. In every band the listed fluxes are too low, by factors of 0.71--0.76 (Table~\ref{tab:phot}), and the factor does not depend clearly on brightness or color. All Roman fluxes in this paper are divided by these factors. The correction is nearly gray, so it matters for luminosities and masses but hardly for colors. The same test in other fields gave factors from 0.70 to 1.10 (Appendix~\ref{app:scale}), so the correction should not be applied to other Roman data.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig_images.pdf}
+\caption{Roman images of \src, $7\farcs2$ on a side, with north up and east to the left. (a) Color composite of all six bands. (b) F158. (c) and (d) F158 and F184 after subtraction of the quasar. The streaks to the southeast were masked in all measurements. The brighter one has a photometric redshift near 0.8.\label{fig:images}}
+\end{figure*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_bands.pdf}
+\caption{The six Roman bands after subtraction of the quasar, smoothed slightly and scaled to the noise of each band. The disk is faint and clumpy in F062 and F087, which sample 0.17 and 0.24~$\mu$m at $\zq$, and smooth in F158 and F184, which sample 0.44 and 0.52~$\mu$m. Small residuals remain at the position of the quasar.\label{fig:bands}}
+\end{figure*}
+
+\subsection{DESI spectrum}
+DESI observed the source on four nights between 2021 May and 2022 May for 4264~s in total, with a mean epoch of 2022.0 (target 39627939532248261). The pipeline gives $\zq=2.56654$ with no warning flag. I corrected the spectrum for Galactic extinction with $E(B-V)=0.043$.
+
+\subsection{Other data}
+The variability analysis uses four SDSS passes from 2003 \citep{York2000}, MegaCam images from 2008 to 2014 at the Canada-France-Hawaii Telescope (CFHT) with MegaPipe stacks \citep{Gwyn2008}, mean Pan-STARRS photometry \citep{Chambers2016}, and dated exposures in the NOIRLab Source Catalog DR2 \citep[NSC;][]{Nidever2021}. Infrared fluxes come from WISE images \citep{Wright2010} as measured by the Legacy Surveys. At 3.4 and 4.6~$\mu$m they are $38.4\pm1.8$ and $67.6\pm4.1$~\ujy. SPHEREx spectrophotometry \citep{Dore2014} is consistent with these values but too noisy to show lines. Radio limits come from the third data release of the LOFAR Two-metre Sky Survey \citep[LoTSS;][]{Shimwell2026} and three epochs of the VLA Sky Survey \citep[VLASS;][]{Lacy2020}.
+
+\section{Separating the Quasar from the Galaxy}\label{sec:analysis}
+\subsection{Method}
+I built an empirical point-spread function (PSF) in each band from the median of four stars within $35''$ of the quasar, shifted to a common center. I fitted F158 and F184 with a point source plus an elliptical S\'ersic profile convolved with the PSF, with both centers free. The fitted point source was then subtracted, with its position fixed from F158 and its flux free in the other bands. The southeastern streaks and two neighbors were masked. For total fluxes the masked area was filled with the light at the opposite position angle.
+
+The S\'ersic model is used only to find the flux and position of the quasar. It does not describe the galaxy well ($\chi^2=23{,}100$ for 9,700 pixels in F158), because it cannot follow the arms, and its radius and index are unstable between bands. All sizes and fluxes of the disk below are therefore measured directly on the quasar-subtracted images. The centers of the disk and the quasar agree to $0\farcs12$ in F158 and $0\farcs10$ in F184.
+
+\subsection{Tests}
+\textit{Bare stars.} The PSF was subtracted from three stars of similar brightness in the same way. They leave 0.06--0.34~\ujy\ between $0\farcs5$ and $1\farcs65$, where \src\ leaves 4.4, 7.7, and 9.4~\ujy\ in F129, F158, and F184 (on the uncorrected scale). Errors in the PSF cannot create the disk.
+
+\textit{Planted disks.} I added synthetic objects to four blank positions in the F158 mosaic and measured them with the same code. The quasar was the image of one star, and the PSF was built from the others. The disks were exponential, with an axis ratio of 0.8 and the total flux and quasar flux of \src. Figure~\ref{fig:structure}(c) shows the result. Hosts of 1.5 and 3.0~kpc are recovered at 2.3 and 3.6~kpc, so a compact host never appears as large as \src. A disk of 8.5~kpc is recovered at $7.7\pm0.2$~kpc and one of 10~kpc at $8.4\pm0.2$~kpc, because light beyond $2\farcs2$ is lost in the sky. The measured $\rh=8.5$~kpc is thus likely an underestimate for an exponential disk. I do not correct for this. With no disk planted, the recovered extended flux is at most 5\% of that of \src.
+
+\begin{deluxetable*}{lcccccc}
+\tablecaption{Roman Photometry of \src\label{tab:phot}}
+\tablehead{\colhead{Quantity} & \colhead{F062} & \colhead{F087} & \colhead{F106} & \colhead{F129} & \colhead{F158} & \colhead{F184}}
+\startdata
+Central wavelength ($\mu$m) & 0.62 & 0.87 & 1.06 & 1.29 & 1.58 & 1.84 \\
+Flux scale factor & $0.749\pm0.017$ & $0.710\pm0.017$ & $0.762\pm0.009$ & $0.716\pm0.011$ & $0.734\pm0.009$ & $0.713\pm0.009$ \\
+Quasar (\ujy) & $4.88\pm0.22$ & $5.12\pm0.23$ & $6.78\pm0.30$ & $5.90\pm0.26$ & $5.68\pm0.25$ & $6.04\pm0.27$ \\
+Disk, $r<2\farcs2$ (\ujy) & $1.89\pm0.14$ & $3.65\pm0.21$ & $4.85\pm0.23$ & $8.90\pm0.33$ & $15.37\pm0.50$ & $19.52\pm0.62$ \\
+Disk (AB mag) & 23.21 & 22.50 & 22.19 & 21.53 & 20.93 & 20.67 \\
+Disk-to-quasar ratio & 0.39 & 0.71 & 0.72 & 1.5 & 2.7 & 3.2 \\
+\enddata
+\tablecomments{Fluxes are divided by the scale factors, which are the ratio of listed to expected flux for 22 or more stars per band. They are not corrected for Galactic extinction.}
+\end{deluxetable*}
+
+\section{The Disk}\label{sec:disk}
+Distances and masses in this section assume $\zq$ unless stated. At $\zab$ lengths increase by 2\%.
+
+\subsection{Size and profile}
+In F158 half of the light lies within $1\farcs05$, or 8.6~kpc, and 90\% within $1\farcs85$, or 15~kpc. F184 gives 8.4 and 15~kpc. I adopt $\rh=8.5$~kpc, measured in circular apertures. The radii that contain 20\% and 80\% of the light are 4.4 and 12.6~kpc. They give a concentration index \citep{Conselice2003} of $C=2.3$, as expected for a pure disk with no strong bulge. The quasar hides the inner 3~kpc, so a compact bulge is not excluded.
+
+The surface brightness falls exponentially with a scale length of 4.7~kpc between 5 and 18~kpc (Figure~\ref{fig:structure}(a)). It is detected at more than $5\sigma$ out to 18~kpc in F158 and F184, so the visible disk is at least 36~kpc across. The scale length predicts a half-light radius of 7.9~kpc, close to the directly measured value.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig_structure.pdf}
+\caption{(a) Surface brightness of the quasar-subtracted galaxy in four bands. Points below $2\sigma$ are omitted. The dashed line is an exponential with a scale length of 4.7~kpc. (b) Phase of the two-armed ($m=2$) component against radius in F158 and F184. Errors come from the same measurement on blank sky. (c) Recovery of synthetic disks planted next to a synthetic quasar. Points show the mean and scatter of four positions. The horizontal line is the measured size of \src.\label{fig:structure}}
+\end{figure*}
+
+\subsection{Inclination, arms, and asymmetry}
+The axis ratio is 0.80 in F129 and F158 and 0.85 in F184. For a thin disk this is an inclination of $32^\circ$--$37^\circ$.
+
+To test for spiral structure I measured the Fourier components of the light in rings on the sky, without deprojection. The phase quoted is the position angle of the two-fold pattern, half the phase of the Fourier term. It stays near $0^\circ$ inside 6~kpc and then increases steadily to 70--$80^\circ$ at 12--14~kpc (Figure~\ref{fig:structure}(b)). F158 and F184 agree within about $15^\circ$ at all radii. The amplitude is 12\%--36\% of the mean light, which is 2.6--8.4 times the value measured on blank sky. An inclined smooth disk also produces an $m=2$ signal, but its phase does not change with radius. A logarithmic spiral fitted to the phases has a pitch angle of $36^\circ$ in each band. This is open compared with nearby grand-design spirals. In F129 the trend is similar but weaker. In F106 the phase differs, and in both F106 and F087 the pattern is mostly below $3\sigma$ (Appendix~\ref{app:rings}). The two-armed pattern is therefore established in the two deepest, reddest bands only.
+
+The constant phase between 3 and 7~kpc could mark a bar or an oval center with a half-length of 5--7~kpc. Inclination produces part of this signal, and I do not claim a bar.
+
+The galaxy is lopsided. The $m=1$ amplitude is 32\%--41\% of the mean light near 7--9~kpc in F158 and F184, and the rotational asymmetry \citep{Conselice2003} is 0.21. Six compact clumps are detected 4--18~kpc from the center (Appendix~\ref{app:clumps}). Within small apertures they add up to about 5\% of the disk light in F158. Their colors do not show that each belongs to the galaxy. Lopsidedness and open arms can result from an interaction, and arms excited in this way would be short-lived. A warped or tidally disturbed disk could also produce the phase change. Kinematics are needed to distinguish these cases.
+
+\subsection{Stellar population}\label{sec:sed}
+I fitted the six disk fluxes with models from FSPS \citep{Conroy2009,ConroyGunn2010} that include nebular emission. Star formation follows a delayed exponential. I allowed ages up to the age of the universe at each trial redshift, three metallicities, and dust that follows the \citet{Calzetti2000} law. A 4\% error floor was added, and the fits were repeated with 8\%.
+
+The disk brightens by a factor of 3.2 from F106 to F158. At $z\sim2.5$ this is the Balmer or 4000~\AA\ break. Figure~\ref{fig:sed} shows the fit against redshift. The minimum is at $z=2.45$--2.57. At $\zq$ $\chi^2=1.3$, and at $\zab$ it is 4.3. All trial redshifts of 1.8 or lower give $\chi^2\geq22.7$, or at least 10.2 with the 8\% floor. An old galaxy at low redshift is excluded by its color, and a dusty one by its break. Templates without the age limit do allow $z=0.3$--1.2, because they include dusty stars older than the universe at the fitted redshift or mixtures that the delayed models do not cover. The limit $z>1.8$ thus depends on the assumed star formation histories.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_sed.pdf}
+\caption{Left: spectral energy distribution of the disk, with the best models at the redshifts of the quasar and the absorber. The quasar fluxes are shown for comparison. The WISE points contain the quasar and the disk and were measured when the quasar was brighter. Right: minimum $\chi^2$ against trial redshift for the disk fluxes in six bands.\label{fig:sed}}
+\end{figure*}
+
+At $\zq$ the Roman data give $\log(M_\star/\msun)=11.26^{+0.10}_{-0.19}$. The models extend to 3.4 and 4.6~$\mu$m, where the total light seen by WISE is an upper limit for the stars. Adding the WISE fluxes, with the quasar contribution free within the range set by its variability, removes the youngest and dustiest models and gives
+\begin{equation}
+\log(M_\star/\msun)=11.33\pm0.12 .
+\end{equation}
+At $\zab$ the same fit gives 11.34, so the mass does not depend on which redshift is right. This mass assumes a smooth star formation history, and a systematic error of 0.2~dex is typical for such fits.
+
+Dust and star formation are less certain. The fits prefer $A_V=1.2$--1.6~mag and 300--900~$\msun$~yr$^{-1}$. The LoTSS $3\sigma$ limit corresponds to about 470~$\msun$~yr$^{-1}$ for a radio--infrared relation with $q=2.2$, similar to that of massive galaxies at this redshift \citep{Delvecchio2021}. Rates of a few hundred solar masses per year fit all the data, and lower rates are possible if the galaxy is dominated by older stars.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_maps.pdf}
+\caption{(a) Quasar-subtracted F158+F184 image. (b) Stellar mass surface density and (c) dust attenuation, from fits to 2.3~kpc cells at $\zq$. The center is masked because of residuals from the quasar. Cells beyond $1\farcs7$ are omitted. The enhancement at the southwestern edge is noise.\label{fig:maps}}
+\end{figure*}
+
+\subsection{Resolved properties}
+Figure~\ref{fig:maps} shows the same fit in 2.3~kpc cells, with ages of at least 0.2~Gyr. The images were first smoothed to similar sharpness. The stellar surface density falls from $\log(\Sigma_\star/\msun~{\rm kpc}^{-2})=8.8$ at 5~kpc to 8.4 at 11~kpc. The median attenuation falls from $1.8$~mag at 3--6~kpc to $1.5$~mag at 6--13~kpc. A decline of both stars and dust with radius is normal for disk galaxies. It is also a check that the light comes from one galaxy and not from a chance group of unrelated sources. The sum of the cells, 11.4~dex, exceeds the integrated mass slightly because noisy cells bias the fit upward.
+
+\section{The Quasar}\label{sec:quasar}
+\subsection{Spectrum and black hole}
+The spectrum (Figure~\ref{fig:spec}) shows broad \lya, \ion{N}{5}, \ion{Si}{4}, \civ, and \ciii. The continuum follows $F_\lambda\propto\lambda^{-1.43\pm0.06}$, typical for unreddened quasars \citep{VandenBerk2001}. Table~\ref{tab:qso} lists the measurements.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_spectrum.pdf}
+\caption{Top: DESI DR1 spectrum of \src, smoothed. Blue labels mark quasar lines at $\zq=2.5665$. Orange ticks mark absorption lines at $\zab=2.2739$. Bottom: normalized profiles of five absorption lines in velocity relative to $\zab$. The second dip in the \mg\ panel is the 2803~\AA\ line of the doublet.\label{fig:spec}}
+\end{figure*}
+
+\begin{deluxetable}{lc}
+\tablecaption{Properties of the Quasar\label{tab:qso}}
+\tablehead{\colhead{Quantity} & \colhead{Value}}
+\startdata
+Redshift & 2.5665 \\
+$\log\lambda L_\lambda(1350~\mbox{\AA})$ (erg s$^{-1}$) & 45.34 \\
+$\log\lambda L_\lambda(3000~\mbox{\AA})$ (erg s$^{-1}$) & 45.18 \\
+$M_{1450}$ (mag) & $-23.4$ \\
+$\log L_{\rm bol}$ (erg s$^{-1}$) & 45.9 \\
+\civ\ FWHM (\kms) & $6260\pm760$ \\
+\civ\ median shift (\kms) & $-134\pm189$ \\
+\civ\ rest equivalent width (\AA) & $48\pm3$ \\
+\ciii\ FWHM (\kms) & $4200\pm3600$ \\
+$\log(M_{\rm BH}/\msun)$, \civ\tablenotemark{a} & $8.96\pm0.10$ \\
+$\log(M_{\rm BH}/\msun)$, corrected \civ\tablenotemark{b} & 9.35 \\
+$\log(M_{\rm BH}/\msun)$, \ciii\ width & 8.70 \\
+Eddington ratio & 0.07 (0.03--0.13) \\
+Accretion rate ($\msun$ yr$^{-1}$)\tablenotemark{c} & 1.5 \\
+$A_V$ toward the quasar (mag) & $\lesssim0.2$ \\
+Flux at 144 MHz ($3\sigma$, mJy) & $<0.39$ \\
+Flux at 3 GHz ($3\sigma$, mJy) & $\lesssim0.45$ \\
+Radio loudness & $\lesssim6$--17 \\
+\enddata
+\tablecomments{Luminosities refer to the mean DESI epoch, 2022.0. Errors on masses are statistical. The calibration adds about 0.4~dex. The radio loudness limit is from LoTSS. It depends on which optical epoch is used.}
+\tablenotetext{a}{\citet{VP06}.}
+\tablenotetext{b}{\citet{Coatman2017}. The correction is poorly defined for the small shift measured here.}
+\tablenotetext{c}{For a radiative efficiency of 0.1.}
+\end{deluxetable}
+
+The \civ\ width and the 1350~\AA\ luminosity give $\log(M_{\rm BH}/\msun)=8.96\pm0.10$ with the relation of \citet{VP06}. Alternative estimates span 8.7--9.35, consistent with the known scatter of \civ\ masses. I use 9.0 with an uncertainty of 0.4~dex. With a bolometric correction of 3.8 \citep{Richards2006}, the Eddington ratio was about 0.07, at the low end for quasars at this redshift. \src\ is a quasar of modest luminosity with a massive black hole. The radio limits exclude a powerful jet. I found no X-ray source in the ROSAT and eROSITA catalogs. No pointed observation by Chandra or XMM-Newton exists.
+
+\subsection{Variability}\label{sec:var}
+Figure~\ref{fig:lc} and Table~\ref{tab:lc} show the history of the source. In 2003 the four SDSS passes gave $r=22.3$--22.6 and $g=22.6$--23.4. In 2008 April it was at $r=21.19$ and $g=21.36$. It thus brightened by 1.2~mag in $r$ and about 1.5~mag in $g$ within five years, or 1.4~yr in its own frame. From 2008 to 2019 it stayed within about 30\% of this level, with a dip in 2011--2012. It had faded by about 0.4~mag when DESI observed it. In 2026 September the quasar alone had 4.9~\ujy\ in F062, about 1~mag below the level of 2008--2019.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\columnwidth]{fig_lightcurve.pdf}
+\caption{Flux density in $g$ and $r$ since 2003. Roman F062 is close to $r$ in wavelength. Ground-based points include the quasar and an unknown part of the galaxy. For Roman both the quasar alone and the total are shown.\label{fig:lc}}
+\end{figure}
+
+\begin{deluxetable}{lcccl}
+\tablecaption{Brightness History\label{tab:lc}}
+\tablehead{\colhead{Epoch} & \colhead{$g$} & \colhead{$r$} & \colhead{$i$} & \colhead{Source} \\ \colhead{} & \colhead{(\ujy)} & \colhead{(\ujy)} & \colhead{(\ujy)} & \colhead{}}
+\startdata
+2003.2--2003.3 & 1.5--3.2 & 3.2--4.3 & 2.3--5.5 & SDSS \\
+2008.26 & 10.3 & 12.1 & \nodata & CFHT \\
+2011.25 & 8.1 & \nodata & \nodata & CFHT \\
+2012.8 (mean) & 7.4 & 9.4 & 10.1 & Pan-STARRS \\
+2014.3--2014.6 & 9.1--10.8 & 10.6--11.8 & 10.6 & CFHT, NSC \\
+2015.45 & 10.9 & 11.7--12.6 & \nodata & NSC \\
+2016.43 & 7.4 & \nodata & \nodata & NSC \\
+2018.28 & \nodata & \nodata & 8.9--9.5 & NSC \\
+2019.18 & \nodata & 12.0 & \nodata & NSC \\
+2022.0 (mean) & 6.0 & 7.9 & \nodata & DESI \\
+2026.71 & \nodata & 4.9 (6.8) & \nodata & Roman F062 \\
+\enddata
+\tablecomments{Ranges cover individual exposures. DESI values are synthesized from the spectrum and have an uncertainty of about 10\%. The Roman value is the quasar alone, with the total of quasar and disk in parentheses. Differences between filter systems are 10\%--15\%.}
+\end{deluxetable}
+
+Comparison stars exclude a calibration error as the cause. In the 2008 images, 44--54 stars per exposure agree with their Legacy Survey fluxes to 2\%--3\%. Two to seven stars of similar brightness in each SDSS pass have 0.83--0.99 of their Legacy Survey flux, against 0.3 for \src. The Roman flux is calibrated with stars in the same image, and even its total including the disk is 40\% below the level of 2014--2019. Galaxy light in the SDSS and Roman apertures means that the changes of the nucleus are larger than quoted.
+
+About 10\% of quasars vary by more than 1~mag within 15~yr \citep{Rumbaugh2018}, so \src\ belongs to a known minority. Such variations are usually attributed to changes in the accretion flow \citep[e.g.,][]{MacLeod2012}. Two consequences matter here. The Eddington ratio applies to 2022 and was lower in 2026, and Roman observed the galaxy when the glare of the quasar was low.
+
+\section{The Absorber at $z=2.2739$}\label{sec:abs}
+A search of the spectrum for systems of metal lines between $z=0.3$ and 2.56 gives one significant result, at $\zab=2.2739$, with a score of 13.3 against 4.0 for the best false match. Table~\ref{tab:abs} lists the lines. The velocity separation from the quasar is about 25,000~\kms, so the absorber is a separate galaxy. No other \mg\ system was found between $z=0.5$ and 2.49. A possible \civ\ doublet at $z=2.402$ has only $2.5\sigma$.
+
+\begin{deluxetable}{lcc}
+\tablecaption{Absorption Lines at $\zab=2.2739$\label{tab:abs}}
+\tablehead{\colhead{Line} & \colhead{$W_0$ (\AA)} & \colhead{$\log N$ (cm$^{-2}$)\tablenotemark{a}}}
+\startdata
+\ion{H}{1} 1215 & \nodata & $20.1^{+0.3}_{-0.4}$ \\
+\ion{C}{2} 1334 & 0.84 & \nodata \\
+\siii\ 1526 & $0.90\pm0.20$ & $>14.5$ \\
+\civ\ 1548, 1550 & 0.65, 0.62 & \nodata \\
+\ion{Al}{2} 1670 & 0.57 & \nodata \\
+\siii\ 1808 & $<0.7$ & $<16.1$ \\
+\ion{Zn}{2} 2026 & $<0.5$ & $<13.5$ \\
+\ion{Cr}{2} 2056 & $<0.5$ & $<14.1$ \\
+\fe\ 2344 & $0.91\pm0.25$ & $>14.2$ \\
+\fe\ 2382 & $1.32\pm0.26$ & $>13.9$ \\
+\fe\ 2600 & $1.38\pm0.18$ & $>14.0$ \\
+\mg\ 2796, 2803 & 1.63, 1.34 & \nodata \\
+\enddata
+\tablecomments{$W_0$ is the rest-frame equivalent width. Upper limits are $3\sigma$.}
+\tablenotetext{a}{Metal columns assume the weak-line limit and are lower limits for detected lines.}
+\end{deluxetable}
+
+The \lya\ line at 3980~\AA\ gives $\log N_{\rm HI}=20.1$, with a range of 19.7--20.4 (Figure~\ref{fig:hi}). Synthetic absorbers with $\log N_{\rm HI}=19.5$--22 placed in the same spectrum are recovered to 0.1--0.2~dex. The column is just below the limit of 20.3 for damped absorbers \citep{Wolfe2005}. About one third of \mg\ systems this strong in both \mg\ and \fe\ exceed that limit \citep{Rao2006}. The relation between \siii\ 1526 and metallicity \citep{Prochaska2008} gives $[{\rm M/H}]\approx-1.0$ with a scatter of 0.25~dex, although it was calibrated for damped systems. The stacked metal lines span about 200~\kms\ after correction for resolution.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\columnwidth]{fig_hi.pdf}
+\caption{\lya\ absorption at $\zab=2.2739$. The blue line and shading show $\log N_{\rm HI}=20.1$ and the range 19.7--20.4. The dashed line shows $\log N_{\rm HI}=21.5$. Narrow features on both sides belong to the \lya\ forest.\label{fig:hi}}
+\end{figure}
+
+Strong \mg\ absorbers are usually found within a few tens of kiloparsecs of a galaxy \citep{Nielsen2013}. Apart from the disk itself, no bright galaxy with suitable colors lies within $8''$ (70~kpc). The galaxy responsible is either faint, hidden by the quasar or the disk, or the disk itself.
+
+\section{Environment and Foreground}\label{sec:env}
+\subsection{Galaxies at the redshift of the quasar}
+I measured calibrated six-band colors for 1,848 sources in the $4\farcm6$ mosaic and fitted them with the models of Section~\ref{sec:sed}. Of 50 galaxies brighter than 24.5~mag in F158 with most of their probability at $2.2\leq z\leq2.9$, one lies within $30''$ (0.25~Mpc) of the quasar, where 2.0 are expected from the rest of the field, and 8 lie within $60''$, where 7.9 are expected (Figure~\ref{fig:env}). There is no sign of an overdensity. The limit is modest. The photometric redshifts were checked only against galaxies at $z<1.5$, the redshift window is wide, and the sample misses faint and heavily obscured galaxies. A factor of two or three within $30''$ cannot be excluded. A protocluster like that of the Big Wheel, with more than ten times the mean density \citep{Wang2025}, would be hard to miss. The nearest known quasar at similar redshift is $1\farcm5$ away at $z=2.464$, too far in the foreground to be associated.
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_environment.pdf}
+\caption{Left: sources brighter than 24.5~mag in F158 around \src. The dashed circle has a radius of $60''$, or 0.49~Mpc at $\zq$. Right: number of candidate galaxies at $2.2\leq z_{\rm phot}\leq2.9$ within a given radius, against the number expected from the surface density beyond $45''$. The points are cumulative and therefore not independent.\label{fig:env}}
+\end{figure*}
+
+\subsection{Magnification by a foreground group}\label{sec:lens}
+DESI shows 24 galaxies at $z=0.164$ within $400''$, with a velocity dispersion of about 290~\kms. The nearest is $13''$ from the quasar. If it has an isothermal halo with a dispersion of 150--200~\kms, it magnifies \src\ by 1.05--1.09. The group adds a few percent, depending on its center, and less than 20\% even for a dispersion of 600~\kms. Lensing therefore does not explain the large size. I make no correction for it.
+
+\section{The Redshift of the Disk}\label{sec:whose}
+The disk could be the host of the quasar, at $\zq$, or the galaxy that causes the absorption, at $\zab$. In the second case a quasar would be shining through the center of an unrelated giant disk. The evidence is as follows.
+
+\textit{Colors.} The likelihood ratio in favor of $\zq$ is 3.7 for the integrated disk fluxes with a 4\% floor and 1.6 with an 8\% floor. With the ring outside the quasar residuals it is 4.6 and 1.7. This is a weak preference. The compact clumps point weakly the other way. Their fits add up to $\chi^2=31.0$ at $\zq$ and 26.0 at $\zab$ for six clumps in six bands, but they prefer $z=1.5$ over both, a redshift that the disk as a whole excludes. The models therefore do not describe the clumps well, or some clumps are foreground objects (Appendix~\ref{app:clumps}). I conclude that the colors do not decide between the two redshifts.
+
+\textit{Alignment.} The centers agree to $0\farcs12$. On the uncorrected scale, the field contains 12 sources brighter than 10~\ujy\ in 1.25~arcmin$^2$. The chance that one of them falls within $0\farcs13$ of a given quasar is $1.4\times10^{-4}$. The search included about 4,200 AGN, so the expected number of alignments with any such galaxy is about 0.6, and the alignment alone is not decisive. Only 4 of 63 nearby sources have an F129--F158 color as red as the disk, which lowers the expected number to about 0.04, and fewer still will be this large.
+
+\textit{Dust.} The disk has $A_V\approx1.2$--1.8~mag, and the quasar has $A_V\lesssim0.2$~mag. If the disk is in front, the light of the quasar crosses all of it near its densest part. If it is the host, the light crosses at most half, and the quasar itself can clear its surroundings. A gap in the dust is possible in both cases.
+
+\textit{Gas.} An attenuation of 1.5~mag corresponds to a hydrogen column above $10^{21}$~cm$^{-2}$ for a dust-to-gas ratio like that of the Milky Way. The absorber has $1.3\times10^{20}$~cm$^{-2}$. Its low metallicity is also unusual for the center of a galaxy of $2\times10^{11}~\msun$. Both fit the outskirts of a galaxy or a small galaxy.
+
+\textit{Lensing.} If the disk were at $\zab$ and its central mass had a velocity dispersion of 200--250~\kms, the Einstein radius would be $0\farcs07$--$0\farcs11$, and a quasar behind the center would appear as two images $0\farcs14$--$0\farcs21$ apart. The quasar is as compact as stars in the same images, with Gaussian-weighted widths of $0\farcs113$, $0\farcs119$, and $0\farcs118$ in F062, F087, and F106, against $0\farcs109$--$0\farcs121$ for five stars. Such an image pair is not seen. A lower central mass, or a faint second image, would escape detection.
+
+\textit{Absorbing galaxy.} The one argument for $\zab$ is that no other bright galaxy is seen that could cause the absorption. A faint galaxy near the line of sight would be lost in the light of the disk, so this is not a strong objection to $\zq$.
+
+Table~\ref{tab:hyp} summarizes the comparison. Taken together, the evidence favors the quasar host. These arguments are partly independent, but most rest on typical properties of galaxies rather than on measurements of this one, and I do not combine them into a single probability. I consider the identification likely and unconfirmed.
+
+\begin{deluxetable*}{lll}
+\tabletypesize{\footnotesize}
+\tablecaption{Comparison of the Two Redshifts for the Disk\label{tab:hyp}}
+\tablehead{\colhead{Observation} & \colhead{Quasar host, $z=2.5665$} & \colhead{Absorber galaxy, $z=2.2739$}}
+\startdata
+$\chi^2$ of disk colors, 4\% floor & 1.3 & 4.3 \\
+$\chi^2$ of disk colors, 8\% floor & 0.6 & 1.9 \\
+Summed $\chi^2$ of six clumps & 31.0 & 26.0 \\
+$\log(M_\star/\msun)$ & 11.33 & 11.34 \\
+Centers agree to $0\farcs12$ & Expected & Chance $1.4\times10^{-4}$ per quasar \\
+Disk $A_V\approx1.2$--1.8, quasar $A_V\lesssim0.2$ & Clear path through half of disk & Clear path through whole disk \\
+$\log N_{\rm HI}=20.1$ & Separate, outer, or small system & Low for center of a dusty disk \\
+$[{\rm M/H}]\approx-1.0$ & No constraint & Low for center of a massive galaxy \\
+Single quasar image & Expected & Limits central mass or needs offset \\
+No other bright galaxy within $8''$ & Absorbing galaxy faint or hidden & Expected \\
+WISE fluxes & No preference & No preference \\
+\enddata
+\end{deluxetable*}
+
+\section{Discussion}\label{sec:disc}
+\subsection{Size compared with other galaxies}
+For $M_\star=2.1\times10^{11}~\msun$ at $\zq$, the relation of \citet{vdW2014} gives a mean half-light radius of 4.4~kpc, with an intrinsic scatter of 0.19~dex. \src\ is larger by a factor of 1.9, or $1.5\sigma$, which places it among the largest 7\%, or roughly 1 galaxy in 15 of the same mass. Reducing the radius by 7\% for possible magnification changes this to 9\%. Their radii are measured along the major axis, which would make \src\ slightly larger in the comparison. The relation from JWST data in \citet{Ward2024}, as fitted by \citet{Cheng2026} for $1.4\times10^{11}~\msun$, gives 3.9~kpc. The size is therefore high but within the distribution of normal galaxies.
+
+Table~\ref{tab:comp} and Figure~\ref{fig:size} compare \src\ with large disks and spirals at $z>2$ from the compilation of \citet{Cheng2026}. Only the Big Wheel is larger. Both are massive, have a half-light radius near 9~kpc, and have an AGN. The differences are that the Big Wheel is in a dense environment, contains an obscured AGN, and has measured rotation, while \src\ shows no overdensity and hosts an unobscured quasar.
+
+\begin{deluxetable*}{lccccl}
+\tablecaption{Large Disks and Spiral Galaxies at $z>2$\label{tab:comp}}
+\tablehead{\colhead{Name} & \colhead{$z$} & \colhead{$\log(M_\star/\msun)$} & \colhead{$\rh$ (kpc)} & \colhead{AGN} & \colhead{Reference}}
+\startdata
+\src & 2.5665\tablenotemark{a} & 11.33 & 8.5 & Quasar (broad lines) & This work \\
+Q2343-BX442 & 2.1765 & 10.78 & 5 & None & \citet{Law2012} \\
+Q2343-BX610 & 2.2107 & 11.00 & 4.4 & Unclear & \citet{FS2011} \\
+J0107a & 2.467 & 11.65 & 4.5 & X-ray & \citet{Huang2023} \\
+GWS-CC50 & 2.9088 & 11.14 & 5.2 & Broad lines & \citet{Cheng2026} \\
+A2744-DSG-z3 & 3.059 & 10.55 & 5.0 & None & \citet{Wu2023} \\
+ADF22.A1 & 3.09 & 11.4 & 7.0 & X-ray, obscured & \citet{Umehata2025} \\
+COSMOS-74706 & 3.1591 & 10.63 & 4.8 & None & \citet{Ivanov2026} \\
+Big Wheel & 3.2452 & 11.57 & 9.6 & X-ray, obscured & \citet{Wang2025} \\
+\enddata
+\tablecomments{Values other than those of \src\ are as compiled by \citet{Cheng2026}. Wavelengths and methods of measurement differ.}
+\tablenotetext{a}{Redshift of the quasar. The redshift of the disk is not confirmed.}
+\end{deluxetable*}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\columnwidth]{fig_sizemass.pdf}
+\caption{Half-light radius and stellar mass of the galaxies in Table~\ref{tab:comp}. The line and gray band show the mean and intrinsic scatter for star-forming galaxies at $z=2.5$ \citep{vdW2014}. The vertical error bar of \src\ extends further upward because of the light lost in the sky (Section~\ref{sec:analysis}).\label{fig:size}}
+\end{figure}
+
+\subsection{Size compared with other quasar hosts}
+The half-light radius is about three times that of hosts in the samples of \citet{Chen2026} and \citet{Ito2025}, and it is opposite to the trend toward compact hosts in \citet{Ding2022}. Among the broad-line AGN at $z>2$ with published host sizes that I found, \src\ has the largest host if its disk is at $\zq$. This statement rests on a small and uneven literature. Surface brightness limits also matter, because the outer disks of bright quasars are difficult to see.
+
+To compare with objects observed in the same way, I measured the light between $0\farcs66$ and $1\farcs65$ around quasars at $1.8<z<3.5$ on public Roman images. The median over eight sectors was used so that a single neighbor does not count. Of 420 quasars with a well-measured core, \src\ has the second-highest ratio of surrounding light to core light. The highest belongs to a chain of separate galaxies. Systems like \src\ are thus of order one in several hundred quasars in this sample. If both objects are counted, the fraction is 0.5\% with a 95\% range of 0.06\%--1.7\%. Among all 549 measured quasars, including those with faint cores, \src\ ranks 11th by the same ratio. Part of the rank is due to the faint state of the quasar. In absolute surrounding light it ranks 15th of 549, and objects above it can be affected by the wings of brighter nuclei. The images also cover a range of filters and depths.
+
+\subsection{Origin of the size}
+In the model of \citet{MoMaoWhite} the scale length of a disk is $R_{\rm d}\approx\lambda R_{200}/\sqrt{2}$ if the disk keeps the specific angular momentum of its halo, where $\lambda$ is the spin parameter. Galaxies of this stellar mass occupy halos of roughly $10^{13}~\msun$ \citep{Moster2013}. For this mass $R_{200}=185$~kpc at $\zq$, and $R_{\rm d}=4.7$~kpc requires $\lambda\approx0.036$. A factor of three in halo mass changes this to 0.029--0.053. Typical halos have $\lambda\approx0.035$--0.05. The size of \src\ therefore needs no unusual spin. It needs a galaxy that retained its angular momentum while it assembled $2\times10^{11}~\msun$ in 2.5~Gyr, whereas most galaxies of this mass at this time are more compact.
+
+\citet{Cheng2026} argue that overdense environments and companions are common to giant early spirals. \src\ shows no overdensity within the limits of the data. Its lopsidedness and open arms are compatible with a past interaction. The brighter streak to the southeast has colors that fit $z\approx0.8$ (0.6--1.2) and is probably unrelated. The nature of the fainter streak is unclear.
+
+\subsection{The black hole and its host}
+The ratio $M_{\rm BH}/M_\star$ is about 0.4\%, with an uncertainty of at least a factor of 2.5. The local relation for bulges \citep{KH13} predicts $\log(M_{\rm BH}/\msun)=9.07$ if the whole stellar mass is counted as bulge. The relation for local broad-line AGN \citep{RV15} predicts 7.8. \src\ lies on the first and an order of magnitude above the second. Luminous quasars at high redshift have on average a ratio of 1.2\% \citep{Li2025}, and studies of AGN at $z\sim1$--4 find little evolution in the ratio \citep{Tanaka2025,Sun2025}. GWS-CC50 has a similar black hole mass, $\log(M_{\rm BH}/\msun)=8.8$, in a somewhat less massive spiral.
+
+If \src\ has no large bulge, its black hole reached nearly $10^9~\msun$ in a galaxy dominated by a disk. The nearby relations would then suggest that bulge growth follows later. Growth from a seed of $10^3~\msun$ to $10^9~\msun$ takes about 14 $e$-folding times, or 0.7~Gyr at the Eddington limit for a radiative efficiency of 0.1. This fits within the 2.5~Gyr available. At the accretion rate of 2022 the black hole would need about 600~Myr to double its mass, which is long compared with the typical lifetime of a quasar phase, so most of its growth took place earlier. The large disk also suggests that the growth was not accompanied by an event violent enough to destroy the disk, or that the disk reformed afterward. Transport of gas by arms or a bar, as seen in J0107a \citep{Huang2025}, is a possible path.
+
+\subsection{Limitations}
+\begin{enumerate}
+\item The disk has no spectroscopic redshift.
+\item Rotation has not been measured. The word ``disk'' rests on the profile, the axis ratio, and the arms.
+\item Each band has only one or two exposures. The six bands agree on the main structure.
+\item The flux scale rests on predicted near-infrared fluxes of stars. An error of 5\% would change the mass by about 0.02~dex.
+\item The stellar mass, dust, and especially the star formation rate depend on the assumed star formation history.
+\item The PSF comes from four stars. Structure within about 3~kpc of the quasar is not used.
+\item The object was chosen by eye because it looked unusual. The statistics quoted above describe it after the fact.
+\end{enumerate}
+
+\section{Predictions for Follow-up}\label{sec:obs}
+Table~\ref{tab:pred} gives the wavelengths of the main lines for both redshifts. They are well separated and lie in usable atmospheric windows. For star formation rates of 50--500~$\msun$~yr$^{-1}$ and the attenuation of the disk, the \ha\ flux is $(0.5$--$5)\times10^{-16}$~erg~s$^{-1}$~cm$^{-2}$, spread over several square arcseconds. This is within reach of near-infrared spectrographs on 8--10~m telescopes for the upper part of the range, and of JWST for all of it. A slit along the major axis (position angle about $40^\circ$ in the image frame), or an integral-field unit, would separate the narrow lines of the disk from the broad lines of the quasar.
+
+\begin{deluxetable}{lcc}
+\tablecaption{Predicted Lines of the Disk\label{tab:pred}}
+\tablehead{\colhead{Line} & \colhead{$\zq=2.5665$} & \colhead{$\zab=2.2739$}}
+\startdata
+{[\ion{O}{2}]} 3728 & 1.330 $\mu$m & 1.221 $\mu$m \\
+H$\beta$ & 1.734 $\mu$m & 1.592 $\mu$m \\
+{[\ion{O}{3}]} 5008 & 1.786 $\mu$m & 1.640 $\mu$m \\
+\ha & 2.341 $\mu$m & 2.149 $\mu$m \\
+CO(3--2) & 97.0 GHz & 105.6 GHz \\
+CO(4--3) & 129.3 GHz & 140.8 GHz \\
+{[\ion{C}{2}]} 158 $\mu$m & 533 GHz & 581 GHz \\
+\enddata
+\end{deluxetable}
+
+If the disk rotates, its mass implies a speed near 260~\kms\ from stars and an equal share of half as much gas, and about 320~\kms\ with a plausible contribution from dark matter. At an inclination of $35^\circ$ the observed velocity would change by 300--370~\kms\ from one side to the other. One rotation at 8.5~kpc takes about 150~Myr. The same observations would show whether the gas supports the bar suggested by the images. CO lines would give the gas mass and test the star formation rate independently of dust. Repeated optical spectra would show whether the broad lines follow the fading continuum.
+
+No spectrum of the disk was found in public archives (Appendix~\ref{app:arch}).
+
+\section{Summary}
+\begin{enumerate}
+\item \src, the Ixion Galaxy, is a broad-line quasar at $\zq=2.5665$ at the center of an extended red galaxy detected in six Roman bands.
+\item The galaxy has an exponential profile with a half-light radius of 8.5~kpc, is traced to 18~kpc, and has a two-armed pattern that winds by about $75^\circ$ in F158 and F184. Planted disks confirm the size.
+\item At $\zq$ it has $\log(M_\star/\msun)=11.33\pm0.12$ and twice the mean size for its mass. It is second in size to the Big Wheel among the large disks at $z>2$ compared here, and it is the largest reported host of a broad-line AGN at $z>2$ that I found.
+\item The black hole has about $10^9~\msun$ and had an Eddington ratio of about 0.07. The quasar rose by 1.2--1.5~mag between 2003 and 2008 and had faded by about 1~mag in 2026.
+\item There is no detected overdensity around it. A foreground group at $z=0.164$ magnifies it by only 5\%--10\%.
+\item An absorber at $\zab=2.2739$ offers an alternative redshift for the disk. Alignment, dust, gas column, and the single quasar image favor $\zq$. Colors do not decide between the two, and only a spectrum of the disk can.
+\end{enumerate}
+
+\begin{acknowledgments}
+This work is based on observations made with the NASA Nancy Grace Roman Space Telescope. Roman is supported by NASA's Science Mission Directorate. The data were obtained from the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5-26555 for Roman. These observations are associated with Program 1020.
+
+This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI), and data from the DESI Legacy Imaging Surveys, SDSS, Pan-STARRS1, WISE, SPHEREx, LOFAR, the VLA Sky Survey, Gaia, and 2MASS. It also used observations obtained with MegaPrime/MegaCam at the Canada-France-Hawaii Telescope, the facilities of the Canadian Astronomy Data Centre, the Astro Data Lab at NSF NOIRLab, the NASA/IPAC Extragalactic Database, and the SIMBAD and VizieR services of CDS, Strasbourg.
+
+AI disclosure: AI agents carried out this work at my request. Claude Opus 5.5 (Anthropic) wrote and ran the search and analysis code, reviewed the results, and drafted this text and the figures. I take full responsibility for the content.
+
+Data and code: all data used here are public. The analysis code is in a private repository and has not been released.
+\end{acknowledgments}
+\facilities{Roman (WFI), Mayall (DESI), CFHT (MegaCam), Sloan, PS1, Blanco, WISE, SPHEREx, LOFAR, VLA}
+\software{Astropy, NumPy, SciPy, pandas, Matplotlib, FSPS}
+
+
+\appendix
+\section{Flux Scale in Other Roman Fields}\label{app:scale}
+The test of Section~\ref{sec:scale} was repeated in fields observed by other commissioning programs. Program 1084 has a ratio of listed to expected flux of 0.89--0.91. Program 1088 has 0.79 in F106. Program 1028 has 1.10 in F129, and programs 1028 and 1033 have 0.93 in F146. The remaining field tested has 0.70--0.82. For the field of \src\ the star-to-star scatter is 8\% in F062 and F087 and 4\%--5\% in the other bands. The expected fluxes in F129, F158, and F184 depend on an average relation between optical and near-infrared colors of stars, which is the main systematic uncertainty. A change in that relation with Galactic latitude would shift the three bands together.
+
+\section{Radial Profile and Two-armed Pattern}\label{app:rings}
+Table~\ref{tab:rings} lists the surface brightness in circular rings with the masked side left out, after the correction of the flux scale. Table~\ref{tab:arms} lists the two-fold component of the light. The phase is the position angle in the image frame. The ratio to blank sky is the amplitude divided by the median amplitude of the same measurement at 150 random positions. For a ratio of 3 the phase error is about $10^\circ$.
+
+\begin{deluxetable}{cccccc}
+\tablecaption{Surface Brightness of the Disk\label{tab:rings}}
+\tablehead{\colhead{Radius} & \colhead{Radius} & \colhead{F087} & \colhead{F129} & \colhead{F158} & \colhead{F184} \\ \colhead{(arcsec)} & \colhead{(kpc)} & \multicolumn{4}{c}{(\ujy\ arcsec$^{-2}$)}}
+\startdata
+0.58 & 4.8 & $0.48\pm0.03$ & $1.29\pm0.03$ & $2.39\pm0.03$ & $3.20\pm0.04$ \\
+0.85 & 7.0 & $0.50\pm0.03$ & $1.13\pm0.03$ & $1.87\pm0.03$ & $2.45\pm0.03$ \\
+1.13 & 9.3 & $0.39\pm0.02$ & $0.96\pm0.02$ & $1.48\pm0.02$ & $1.88\pm0.03$ \\
+1.40 & 11.5 & $0.21\pm0.02$ & $0.56\pm0.02$ & $0.97\pm0.02$ & $1.18\pm0.02$ \\
+1.68 & 13.8 & $0.15\pm0.02$ & $0.34\pm0.02$ & $0.61\pm0.02$ & $0.73\pm0.02$ \\
+1.95 & 16.0 & $0.05\pm0.02$ & $0.16\pm0.02$ & $0.31\pm0.02$ & $0.37\pm0.02$ \\
+2.23 & 18.3 & $0.03\pm0.02$ & $0.11\pm0.02$ & $0.15\pm0.02$ & $0.21\pm0.02$ \\
+2.50 & 20.6 & $0.01\pm0.02$ & $0.03\pm0.02$ & $0.09\pm0.02$ & $0.14\pm0.02$ \\
+\enddata
+\tablecomments{Statistical errors only.}
+\end{deluxetable}
+
+\begin{deluxetable*}{ccccccccccc}
+\tablecaption{Two-fold ($m=2$) Component of the Disk\label{tab:arms}}
+\tablehead{\colhead{Radius} & \multicolumn{2}{c}{F087} & \multicolumn{2}{c}{F106} & \multicolumn{2}{c}{F129} & \multicolumn{2}{c}{F158} & \multicolumn{2}{c}{F184} \\ \colhead{(kpc)} & \colhead{Phase} & \colhead{Ratio} & \colhead{Phase} & \colhead{Ratio} & \colhead{Phase} & \colhead{Ratio} & \colhead{Phase} & \colhead{Ratio} & \colhead{Phase} & \colhead{Ratio}}
+\startdata
+4.5 & $24$ & 2.2 & $-1$ & 2.7 & $0$ & 3.8 & $9$ & 8.4 & $1$ & 6.1 \\
+5.9 & $7$ & 0.1 & $-56$ & 0.6 & $-23$ & 1.3 & $-3$ & 3.8 & $9$ & 3.5 \\
+7.2 & $86$ & 0.5 & $-117$ & 1.8 & $41$ & 2.5 & $22$ & 4.1 & $24$ & 5.6 \\
+8.6 & $44$ & 3.4 & $-126$ & 2.9 & $33$ & 3.2 & $38$ & 5.7 & $33$ & 7.3 \\
+9.9 & $52$ & 2.4 & $-138$ & 2.7 & $42$ & 2.7 & $55$ & 4.1 & $47$ & 4.2 \\
+11.3 & $53$ & 1.4 & $-128$ & 2.6 & $61$ & 1.3 & $72$ & 4.4 & $71$ & 4.1 \\
+12.7 & $69$ & 2.1 & $-115$ & 1.3 & $59$ & 3.4 & $70$ & 4.6 & $74$ & 4.9 \\
+14.0 & $44$ & 1.6 & $-134$ & 2.3 & $64$ & 3.1 & $64$ & 3.3 & $80$ & 2.6 \\
+\enddata
+\tablecomments{Phases are in degrees and repeat every $180^\circ$. Ratios are amplitudes relative to the median for blank sky.}
+\end{deluxetable*}
+
+\section{Compact Clumps}\label{app:clumps}
+Table~\ref{tab:clumps} lists local maxima above $5\sigma$ in the sum of F087, F106, and F129 after removal of the smooth light. All bands were first smoothed to similar sharpness. Fluxes were measured within $0\farcs19$ with a local background, and errors are the scatter of the same measurement at other angles at the same radius. The models of Section~\ref{sec:sed} were then fitted at fixed redshifts. The summed $\chi^2$ is 12.9 at $z=1.5$, 24.6 at 1.8, 27.2 at 2.0, 26.0 at $\zab$, 31.0 at $\zq$, and 35.7 at 3.0. Five of the six clumps fit better at $z=1.5$ than at $\zq$, and the exception is the one at 8.4~kpc. The light that surrounds each clump is brighter than the clump and has structure of its own, and a local difference of two stellar populations need not resemble a single one. Without matching the sharpness of the bands the preference for low redshift is stronger, which shows how sensitive these small apertures are.
+
+\begin{deluxetable}{cccccc}
+\tablecaption{Compact Clumps\label{tab:clumps}}
+\tablehead{\colhead{$\Delta$R.A.} & \colhead{$\Delta$decl.} & \colhead{Radius} & \colhead{S/N} & \colhead{F106} & \colhead{F158} \\ \colhead{(arcsec)} & \colhead{(arcsec)} & \colhead{(kpc)} & \colhead{} & \colhead{(\ujy)} & \colhead{(\ujy)}}
+\startdata
+$-0.49$ & $+0.11$ & 4.2 & 7.0 & $0.069\pm0.021$ & $0.159\pm0.031$ \\
+$+0.60$ & $+0.66$ & 7.4 & 5.5 & $0.035\pm0.008$ & $0.074\pm0.036$ \\
+$-0.22$ & $-0.88$ & 7.5 & 10.5 & $0.099\pm0.009$ & $0.138\pm0.035$ \\
+$+0.82$ & $-0.60$ & 8.4 & 13.2 & $0.123\pm0.011$ & $0.164\pm0.026$ \\
+$-1.54$ & $+0.55$ & 13.4 & 11.1 & $0.083\pm0.008$ & $0.138\pm0.020$ \\
+$+1.43$ & $-1.65$ & 17.9 & 6.1 & $0.022\pm0.010$ & $0.023\pm0.011$ \\
+\enddata
+\tablecomments{Positive offsets are to the east and north. S/N refers to detection in the summed image. The last clump lies next to the masked streaks.}
+\end{deluxetable}
+
+\section{Archive Search}\label{app:arch}
+On 2026 December 14 I searched public archives for spectra at the position of \src. The archives of ESO, ALMA, and Keck (MOSFIRE, NIRSPEC, OSIRIS, KCWI, DEIMOS, LRIS, and ESI) and MAST returned none, and neither did the Gemini records held at the Canadian Astronomy Data Centre. The same query at a well-studied control position returned data in each case. The Keck instrument NIRES returned nothing for the control, so that query is not informative. The Canadian archive holds the CFHT images used here and five fiber frames taken at Kitt Peak in 2010 that cover the area but cannot be linked to this source. No image from the Hubble Space Telescope or JWST covers the position.
+
+\begin{thebibliography}{}
+\bibitem[Calzetti et al.(2000)]{Calzetti2000} Calzetti, D., Armus, L., Bohlin, R.~C., et al.\ 2000, ApJ, 533, 682, doi:10.1086/308692
+\bibitem[Chabrier(2003)]{Chabrier2003} Chabrier, G.\ 2003, PASP, 115, 763, doi:10.1086/376392
+\bibitem[Chambers et al.(2016)]{Chambers2016} Chambers, K.~C., Magnier, E.~A., Metcalfe, N., et al.\ 2016, arXiv:1612.05560
+\bibitem[Chen et al.(2026)]{Chen2026} Chen, Y.-C., Zakamska, N.~L., Vayner, A., et al.\ 2026, ApJ, 1006, 76, doi:10.3847/1538-4357/ae7c01
+\bibitem[Cheng et al.(2026)]{Cheng2026} Cheng, I., Steidel, C.~C., Ding, Y., et al.\ 2026, arXiv:2612.00144
+\bibitem[Coatman et al.(2017)]{Coatman2017} Coatman, L., Hewett, P.~C., Banerji, M., et al.\ 2017, MNRAS, 465, 2120, doi:10.1093/mnras/stw2797
+\bibitem[Conroy \& Gunn(2010)]{ConroyGunn2010} Conroy, C., \& Gunn, J.~E.\ 2010, ApJ, 712, 833, doi:10.1088/0004-637X/712/2/833
+\bibitem[Conroy et al.(2009)]{Conroy2009} Conroy, C., Gunn, J.~E., \& White, M.\ 2009, ApJ, 699, 486, doi:10.1088/0004-637X/699/1/486
+\bibitem[Conselice(2003)]{Conselice2003} Conselice, C.~J.\ 2003, ApJS, 147, 1, doi:10.1086/375001
+\bibitem[Delvecchio et al.(2021)]{Delvecchio2021} Delvecchio, I., Daddi, E., Sargent, M.~T., et al.\ 2021, A\&A, 647, A123, doi:10.1051/0004-6361/202039647
+\bibitem[DESI Collaboration et al.(2025)]{DESIDR1} DESI Collaboration, Abdul Karim, M., Adame, A.~G., et al.\ 2025, arXiv:2503.14745
+\bibitem[Dey et al.(2019)]{Dey2019} Dey, A., Schlegel, D.~J., Lang, D., et al.\ 2019, AJ, 157, 168, doi:10.3847/1538-3881/ab089d
+\bibitem[Ding et al.(2022)]{Ding2022} Ding, X., Silverman, J.~D., \& Onoue, M.\ 2022, ApJL, 939, L28, doi:10.3847/2041-8213/ac9c02
+\bibitem[Dor\'e et al.(2014)]{Dore2014} Dor\'e, O., Bock, J., Ashby, M., et al.\ 2014, arXiv:1412.4872
+\bibitem[F\"orster Schreiber et al.(2011)]{FS2011} F\"orster Schreiber, N.~M., Shapley, A.~E., Erb, D.~K., et al.\ 2011, ApJ, 731, 65, doi:10.1088/0004-637X/731/1/65
+\bibitem[Gwyn(2008)]{Gwyn2008} Gwyn, S.~D.~J.\ 2008, PASP, 120, 212, doi:10.1086/526794
+\bibitem[Huang et al.(2023)]{Huang2023} Huang, S., Kawabe, R., Kohno, K., et al.\ 2023, ApJL, 958, L26, doi:10.3847/2041-8213/acff63
+\bibitem[Huang et al.(2025)]{Huang2025} Huang, S., Kawabe, R., Umehata, H., et al.\ 2025, Natur, 641, 861, doi:10.1038/s41586-025-08914-2
+\bibitem[Ito et al.(2025)]{Ito2025} Ito, K., Tanaka, T.~S., Shimasaku, K., et al.\ 2025, MNRAS, 538, 1501, doi:10.1093/mnras/staf372
+\bibitem[Ivanov et al.(2026)]{Ivanov2026} Ivanov, D., Giavalisco, M., Cheng, Y., et al.\ 2026, ApJ, 1007, 24
+\bibitem[Jain \& Wadadekar(2025)]{Jain2025} Jain, R., \& Wadadekar, Y.\ 2025, A\&A, 703, A96, doi:10.1051/0004-6361/202451689
+\bibitem[Kormendy \& Ho(2013)]{KH13} Kormendy, J., \& Ho, L.~C.\ 2013, ARA\&A, 51, 511, doi:10.1146/annurev-astro-082708-101811
+\bibitem[Kuhn et al.(2024)]{Kuhn2024} Kuhn, V., Guo, Y., Martin, A., et al.\ 2024, ApJL, 968, L15, doi:10.3847/2041-8213/ad43eb
+\bibitem[Lacy et al.(2020)]{Lacy2020} Lacy, M., Baum, S.~A., Chandler, C.~J., et al.\ 2020, PASP, 132, 035001, doi:10.1088/1538-3873/ab63eb
+\bibitem[Law et al.(2012)]{Law2012} Law, D.~R., Shapley, A.~E., Steidel, C.~C., et al.\ 2012, Natur, 487, 338, doi:10.1038/nature11256
+\bibitem[Li et al.(2025)]{Li2025} Li, R., Ho, L.~C., \& Chen, C.-H.\ 2025, arXiv:2505.12867
+\bibitem[MacLeod et al.(2012)]{MacLeod2012} MacLeod, C.~L., Ivezi\'c, \v{Z}., Sesar, B., et al.\ 2012, ApJ, 753, 106, doi:10.1088/0004-637X/753/2/106
+\bibitem[Mo et al.(1998)]{MoMaoWhite} Mo, H.~J., Mao, S., \& White, S.~D.~M.\ 1998, MNRAS, 295, 319, doi:10.1046/j.1365-8711.1998.01227.x
+\bibitem[Moster et al.(2013)]{Moster2013} Moster, B.~P., Naab, T., \& White, S.~D.~M.\ 2013, MNRAS, 428, 3121, doi:10.1093/mnras/sts261
+\bibitem[Nidever et al.(2021)]{Nidever2021} Nidever, D.~L., Dey, A., Fasbender, K., et al.\ 2021, AJ, 161, 192, doi:10.3847/1538-3881/abd6e1
+\bibitem[Nielsen et al.(2013)]{Nielsen2013} Nielsen, N.~M., Churchill, C.~W., Kacprzak, G.~G., \& Murphy, M.~T.\ 2013, ApJ, 776, 114, doi:10.1088/0004-637X/776/2/114
+\bibitem[Planck Collaboration et al.(2020)]{Planck2020} Planck Collaboration, Aghanim, N., Akrami, Y., et al.\ 2020, A\&A, 641, A6, doi:10.1051/0004-6361/201833910
+\bibitem[Prochaska et al.(2008)]{Prochaska2008} Prochaska, J.~X., Chen, H.-W., Wolfe, A.~M., et al.\ 2008, ApJ, 672, 59, doi:10.1086/523689
+\bibitem[Rao et al.(2006)]{Rao2006} Rao, S.~M., Turnshek, D.~A., \& Nestor, D.~B.\ 2006, ApJ, 636, 610, doi:10.1086/498132
+\bibitem[Reines \& Volonteri(2015)]{RV15} Reines, A.~E., \& Volonteri, M.\ 2015, ApJ, 813, 82, doi:10.1088/0004-637X/813/2/82
+\bibitem[Richards et al.(2006)]{Richards2006} Richards, G.~T., Lacy, M., Storrie-Lombardi, L.~J., et al.\ 2006, ApJS, 166, 470, doi:10.1086/506525
+\bibitem[Roman User Documentation(2022)]{rdox} Roman User Documentation.\ 2022--, STScI and Caltech/IPAC [accessed 2026 December 13], https://roman-docs.stsci.edu
+\bibitem[Rumbaugh et al.(2018)]{Rumbaugh2018} Rumbaugh, N., Shen, Y., Morganson, E., et al.\ 2018, ApJ, 854, 160, doi:10.3847/1538-4357/aaa9b6
+\bibitem[Shimwell et al.(2026)]{Shimwell2026} Shimwell, T.~W., Hardcastle, M.~J., Tasse, C., et al.\ 2026, A\&A, 707, A198, doi:10.1051/0004-6361/202557749
+\bibitem[Skrutskie et al.(2006)]{Skrutskie2006} Skrutskie, M.~F., Cutri, R.~M., Stiening, R., et al.\ 2006, AJ, 131, 1163, doi:10.1086/498708
+\bibitem[Sun et al.(2025)]{Sun2025} Sun, Y., Lyu, J., Rieke, G.~H., et al.\ 2025, ApJ, 978, 98, doi:10.3847/1538-4357/ad973b
+\bibitem[Tanaka et al.(2024)]{Tanaka2025} Tanaka, T.~S., Silverman, J.~D., Ding, X., et al.\ 2024, arXiv:2401.13742
+\bibitem[Umehata et al.(2025)]{Umehata2025} Umehata, H., Steidel, C.~C., Smail, I., et al.\ 2025, PASJ, 77, 432, doi:10.1093/pasj/psaf010
+\bibitem[van der Wel et al.(2014)]{vdW2014} van der Wel, A., Franx, M., van Dokkum, P.~G., et al.\ 2014, ApJ, 788, 28, doi:10.1088/0004-637X/788/1/28
+\bibitem[Vanden Berk et al.(2001)]{VandenBerk2001} Vanden Berk, D.~E., Richards, G.~T., Bauer, A., et al.\ 2001, AJ, 122, 549, doi:10.1086/321167
+\bibitem[Vestergaard \& Peterson(2006)]{VP06} Vestergaard, M., \& Peterson, B.~M.\ 2006, ApJ, 641, 689, doi:10.1086/500572
+\bibitem[Wang et al.(2025)]{Wang2025} Wang, W., Cantalupo, S., Pensabene, A., et al.\ 2025, NatAs, 9, 710, doi:10.1038/s41550-025-02500-2
+\bibitem[Ward et al.(2024)]{Ward2024} Ward, E., de la Vega, A., Mobasher, B., et al.\ 2024, ApJ, 962, 176, doi:10.3847/1538-4357/ad20ed
+\bibitem[Wolfe et al.(2005)]{Wolfe2005} Wolfe, A.~M., Gawiser, E., \& Prochaska, J.~X.\ 2005, ARA\&A, 43, 861, doi:10.1146/annurev.astro.42.053102.133950
+\bibitem[Wright et al.(2010)]{Wright2010} Wright, E.~L., Eisenhardt, P.~R.~M., Mainzer, A.~K., et al.\ 2010, AJ, 140, 1868, doi:10.1088/0004-6256/140/6/1868
+\bibitem[Wu et al.(2023)]{Wu2023} Wu, Y., Cai, Z., Sun, F., et al.\ 2023, ApJL, 942, L1, doi:10.3847/2041-8213/aca652
+\bibitem[Xiao et al.(2025)]{Xiao2025} Xiao, M., Williams, C.~C., Oesch, P.~A., et al.\ 2025, A\&A, 696, A156, doi:10.1051/0004-6361/202453487
+\bibitem[York et al.(2000)]{York2000} York, D.~G., Adelman, J., Anderson, J.~E., Jr., et al.\ 2000, AJ, 120, 1579, doi:10.1086/301513
+\end{thebibliography}
+\end{document}
